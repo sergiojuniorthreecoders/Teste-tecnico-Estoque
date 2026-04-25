@@ -1,0 +1,15 @@
+C:\Users\sergi\WebstormProjects\untitled\backend\dto\src\main\java\com\example\products\dto\response\product\ErrorResponseDTO.java
+C:\Users\sergi\WebstormProjects\untitled\backend\dto\src\main\java\com\example\products\dto\request\auth\UpdateProfileDTO.java
+C:\Users\sergi\WebstormProjects\untitled\backend\dto\src\main\java\com\example\products\dto\request\auth\ChangePasswordDTO.java
+C:\Users\sergi\WebstormProjects\untitled\backend\dto\src\main\java\com\example\products\dto\request\auth\LoginRequestDTO.java
+C:\Users\sergi\WebstormProjects\untitled\backend\dto\src\main\java\com\example\products\dto\response\product\ProductResponseDTO.java
+C:\Users\sergi\WebstormProjects\untitled\backend\dto\src\main\java\com\example\products\dto\response\auth\UserResponseDTO.java
+C:\Users\sergi\WebstormProjects\untitled\backend\dto\src\main\java\com\example\products\dto\request\product\ProductPatchDTO.java
+C:\Users\sergi\WebstormProjects\untitled\backend\dto\src\main\java\com\example\products\exception\BusinessException.java
+C:\Users\sergi\WebstormProjects\untitled\backend\dto\src\main\java\com\example\products\exception\ResourceNotFoundException.java
+C:\Users\sergi\WebstormProjects\untitled\backend\dto\src\main\java\com\example\products\dto\request\product\ProductRequestDTO.java
+C:\Users\sergi\WebstormProjects\untitled\backend\dto\src\main\java\com\example\products\dto\request\auth\UpdateRoleDTO.java
+C:\Users\sergi\WebstormProjects\untitled\backend\dto\src\main\java\com\example\products\dto\response\auth\ProfileResponseDTO.java
+C:\Users\sergi\WebstormProjects\untitled\backend\dto\src\main\java\com\example\products\dto\response\auth\AuthResponseDTO.java
+C:\Users\sergi\WebstormProjects\untitled\backend\dto\src\main\java\com\example\products\dto\request\auth\RegisterRequestDTO.java
+C:\Users\sergi\WebstormProjects\untitled\backend\dto\src\main\java\com\example\products\dto\response\product\PagedResponseDTO.java

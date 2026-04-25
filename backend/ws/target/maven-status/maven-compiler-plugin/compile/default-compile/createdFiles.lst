@@ -1,0 +1,11 @@
+com\example\products\config\DataInitializer.class
+com\example\products\ws\AuthController.class
+com\example\products\ws\ProductController.class
+com\example\products\config\OpenApiConfig.class
+com\example\products\ProductsApplication.class
+com\example\products\security\JwtAuthFilter.class
+com\example\products\security\UserDetailsServiceImpl.class
+com\example\products\config\SecurityConfig.class
+com\example\products\ws\ProfileController.class
+com\example\products\config\WebConfig.class
+com\example\products\ws\UserController.class
