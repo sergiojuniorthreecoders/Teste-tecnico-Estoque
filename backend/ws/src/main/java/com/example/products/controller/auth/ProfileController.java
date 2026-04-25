@@ -18,21 +18,21 @@ import org.springframework.web.multipart.MultipartFile;
 @RestController
 @RequestMapping("/users/me")
 @RequiredArgsConstructor
-@Tag(name = "Profile", description = "Authenticated user profile")
+@Tag(name = "Perfil", description = "Perfil do usuário autenticado")
 @SecurityRequirement(name = "Bearer Authentication")
 public class ProfileController {
 
     private final ProfileService profileService;
 
     @GetMapping
-    @Operation(summary = "Get own profile")
+    @Operation(summary = "Buscar próprio perfil")
     @ApiResponse(responseCode = "200", description = "Perfil retornado")
     public ResponseEntity<ProfileResponseDTO> getProfile(Authentication auth) {
         return ResponseEntity.ok(profileService.getProfile(auth.getName()));
     }
 
     @PutMapping
-    @Operation(summary = "Update display name")
+    @Operation(summary = "Atualizar nome de exibição")
     @ApiResponse(responseCode = "200", description = "Perfil atualizado")
     @ApiResponse(responseCode = "400", description = "Dados inválidos")
     public ResponseEntity<ProfileResponseDTO> updateProfile(
@@ -42,7 +42,7 @@ public class ProfileController {
     }
 
     @PutMapping("/password")
-    @Operation(summary = "Change password")
+    @Operation(summary = "Alterar senha")
     @ApiResponse(responseCode = "204", description = "Senha alterada")
     @ApiResponse(responseCode = "400", description = "Senha atual incorreta ou dados inválidos")
     public ResponseEntity<Void> changePassword(
@@ -53,7 +53,7 @@ public class ProfileController {
     }
 
     @PostMapping("/avatar")
-    @Operation(summary = "Upload profile picture")
+    @Operation(summary = "Enviar foto de perfil")
     @ApiResponse(responseCode = "200", description = "Avatar atualizado")
     @ApiResponse(responseCode = "400", description = "Arquivo inválido ou muito grande")
     public ResponseEntity<ProfileResponseDTO> uploadAvatar(

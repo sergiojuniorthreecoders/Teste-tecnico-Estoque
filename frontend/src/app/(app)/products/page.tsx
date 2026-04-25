@@ -10,7 +10,7 @@ import { Pagination } from '@/components/ui/Pagination';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
 import { ProductForm } from '@/components/ui/ProductForm';
-import { ProductFormData } from '@/types';
+import { Product, ProductFormData } from '@/types';
 
 export default function ProductsPage() {
   const { isAdmin } = useAuth();
@@ -25,7 +25,10 @@ export default function ProductsPage() {
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
 
-  // For admin: default to showing only active products on first mount
+  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [editSaving, setEditSaving] = useState(false);
+  const [editError, setEditError] = useState('');
+
   const adminDefaultApplied = useRef(false);
   useEffect(() => {
     if (isAdmin && !adminDefaultApplied.current) {
@@ -40,6 +43,31 @@ export default function ProductsPage() {
   }, []);
 
   const closeModal = useCallback(() => setModalOpen(false), []);
+
+  const openEditModal = useCallback((product: Product) => {
+    setEditError('');
+    setEditingProduct(product);
+  }, []);
+
+  const closeEditModal = useCallback(() => setEditingProduct(null), []);
+
+  const handleUpdate = useCallback(async (data: ProductFormData) => {
+    if (!editingProduct) return;
+    setEditError('');
+    setEditSaving(true);
+    try {
+      await productService.update(editingProduct.id, data);
+      setEditingProduct(null);
+      refresh();
+    } catch (err: unknown) {
+      const msg =
+        (err as { response?: { data?: { message?: string } } })?.response?.data?.message ??
+        'Erro ao atualizar produto';
+      setEditError(msg);
+    } finally {
+      setEditSaving(false);
+    }
+  }, [editingProduct, refresh]);
 
   const handleCreate = useCallback(async (data: ProductFormData) => {
     setSaveError('');
@@ -76,7 +104,6 @@ export default function ProductsPage() {
         </Button>
       </div>
 
-      {/* Filters */}
       <div className="flex gap-3 mb-4 flex-wrap items-center">
         <div className="relative flex-1 min-w-0 max-w-xs">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
@@ -120,7 +147,7 @@ export default function ProductsPage() {
         </div>
       ) : (
         <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-          <ProductTable products={products} onDelete={deleteProduct} />
+          <ProductTable products={products} onEdit={openEditModal} onDelete={deleteProduct} />
           <div className="px-4 pb-4">
             <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
           </div>
@@ -143,6 +170,26 @@ export default function ProductsPage() {
           onCancel={closeModal}
           loading={saving}
           submitLabel="Criar Produto"
+        />
+      </Modal>
+
+      <Modal
+        open={editingProduct !== null}
+        onClose={closeEditModal}
+        title="Editar Produto"
+        description={editingProduct ? `Editando "${editingProduct.name}"` : undefined}
+      >
+        {editError && (
+          <div className="bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-lg text-sm mb-4">
+            {editError}
+          </div>
+        )}
+        <ProductForm
+          defaultValues={editingProduct ?? undefined}
+          onSubmit={handleUpdate}
+          onCancel={closeEditModal}
+          loading={editSaving}
+          submitLabel="Salvar Alterações"
         />
       </Modal>
     </div>

@@ -8,16 +8,16 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import java.util.Optional;
+import java.util.UUID;
 
 @Repository
-public interface ProductRepository extends JpaRepository<Product, Long> {
+public interface ProductRepository extends JpaRepository<Product, UUID> {
 
-    boolean existsBySkuIgnoreCase(String sku);
+    @Query(value = "SELECT EXISTS (SELECT 1 FROM products WHERE LOWER(sku) = LOWER(:sku) AND deleted_at IS NULL)", nativeQuery = true)
+    boolean existsBySkuIgnoreCase(@Param("sku") String sku);
 
-    boolean existsBySkuIgnoreCaseAndIdNot(String sku, Long id);
-
-    Optional<Product> findBySkuIgnoreCase(String sku);
+    @Query(value = "SELECT EXISTS (SELECT 1 FROM products WHERE LOWER(sku) = LOWER(:sku) AND id <> :id AND deleted_at IS NULL)", nativeQuery = true)
+    boolean existsBySkuIgnoreCaseAndIdNot(@Param("sku") String sku, @Param("id") UUID id);
 
     Page<Product> findByActive(boolean active, Pageable pageable);
 

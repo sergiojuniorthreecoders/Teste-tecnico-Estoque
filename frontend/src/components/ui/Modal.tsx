@@ -14,7 +14,6 @@ interface ModalProps {
 }
 
 export function Modal({ open, onClose, title, description, children, size = 'md' }: ModalProps) {
-  // Close on Escape key
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
     if (e.key === 'Escape') onClose();
   }, [onClose]);
@@ -32,15 +31,12 @@ export function Modal({ open, onClose, title, description, children, size = 'md'
   if (!open) return null;
 
   return (
-    // Backdrop
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
       onClick={onClose}
     >
-      {/* Dark overlay */}
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
 
-      {/* Panel */}
       <div
         className={clsx(
           'modal-panel relative bg-white rounded-2xl shadow-2xl w-full',
@@ -52,7 +48,6 @@ export function Modal({ open, onClose, title, description, children, size = 'md'
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
         <div className="flex items-start justify-between px-6 pt-6 pb-4 border-b border-gray-100">
           <div>
             <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
@@ -68,7 +63,6 @@ export function Modal({ open, onClose, title, description, children, size = 'md'
           </button>
         </div>
 
-        {/* Body */}
         <div className="px-6 py-5">
           {children}
         </div>

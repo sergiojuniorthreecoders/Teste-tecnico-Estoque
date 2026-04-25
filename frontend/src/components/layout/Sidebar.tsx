@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Package, Users, UserCircle } from 'lucide-react';
+import { Package, Users } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { clsx } from 'clsx';
 
@@ -12,10 +12,6 @@ const navMain = [
 
 const navAdmin = [
   { href: '/admin/users', label: 'Usuários', icon: Users },
-];
-
-const navAccount = [
-  { href: '/profile', label: 'Minha Conta', icon: UserCircle },
 ];
 
 export function Sidebar() {
@@ -45,9 +41,7 @@ export function Sidebar() {
 
   return (
     <aside className="w-64 flex-shrink-0 bg-slate-900 flex flex-col">
-      {/* Brand */}
       <div className="h-16 flex items-center justify-center px-6 border-b border-slate-700 bg-white">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/imagem_radar_saude.png"
           alt="Radar Saúde"

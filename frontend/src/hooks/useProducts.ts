@@ -18,7 +18,7 @@ interface UseProductsReturn {
   setSearch: (search: string) => void;
   setActiveFilter: (active: boolean | undefined) => void;
   refresh: () => void;
-  deleteProduct: (id: number) => Promise<void>;
+  deleteProduct: (id: string) => Promise<void>;
 }
 
 export function useProducts(initialPageSize = 10): UseProductsReturn {
@@ -30,7 +30,6 @@ export function useProducts(initialPageSize = 10): UseProductsReturn {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Debounce search — reset to page 1 when the debounced value updates
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedSearch(search);
@@ -77,7 +76,7 @@ export function useProducts(initialPageSize = 10): UseProductsReturn {
     return Math.ceil(data.total / data.pageSize);
   }, [data]);
 
-  const deleteProduct = useCallback(async (id: number) => {
+  const deleteProduct = useCallback(async (id: string) => {
     await productService.delete(id);
     await fetchProducts();
   }, [fetchProducts]);

@@ -20,8 +20,8 @@ public class OpenApiConfig {
     public OpenAPI openAPI() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("Products API")
-                        .description("REST API for product management with JWT authentication")
+                        .title("API de Produtos")
+                        .description("API REST para gerenciamento de produtos com autenticação JWT")
                         .version("1.0.0"))
                 .addSecurityItem(new SecurityRequirement().addList("Bearer Authentication"))
                 .components(new Components()
@@ -29,7 +29,7 @@ public class OpenApiConfig {
                                 .type(SecurityScheme.Type.HTTP)
                                 .scheme("bearer")
                                 .bearerFormat("JWT")
-                                .description("Paste your JWT token here")));
+                                .description("Cole seu token JWT aqui")));
     }
 
     @Bean

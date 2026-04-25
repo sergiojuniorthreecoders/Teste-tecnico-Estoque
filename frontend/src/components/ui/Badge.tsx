@@ -12,7 +12,7 @@ export function Badge({ active }: BadgeProps) {
         ? 'bg-green-100 text-green-800'
         : 'bg-gray-100 text-gray-600'
     )}>
-      {active ? 'Active' : 'Inactive'}
+      {active ? 'Ativo' : 'Inativo'}
     </span>
   );
 }

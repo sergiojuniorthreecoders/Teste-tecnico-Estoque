@@ -1,7 +1,5 @@
 import { Role } from '@/types';
 
-// Auth calls go to Next.js Route Handlers, NOT directly to the backend.
-// The Route Handlers encrypt the JWT and store it in an HttpOnly cookie.
 export const authService = {
   async login(username: string, password: string): Promise<{ username: string; role: string }> {
     const res = await fetch('/api/auth/login', {

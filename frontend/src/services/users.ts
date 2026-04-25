@@ -7,12 +7,12 @@ export const userService = {
     return data;
   },
 
-  async updateRole(id: number, role: Role): Promise<User> {
+  async updateRole(id: string, role: Role): Promise<User> {
     const { data } = await api.patch<User>(`/admin/users/${id}/role`, { role });
     return data;
   },
 
-  async delete(id: number): Promise<void> {
+  async delete(id: string): Promise<void> {
     await api.delete(`/admin/users/${id}`);
   },
 };

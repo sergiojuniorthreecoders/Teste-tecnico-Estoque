@@ -15,7 +15,7 @@ export default function EditProductPage({ params }: { params: { id: string } }) 
   const [error, setError] = useState('');
 
   useEffect(() => {
-    productService.getById(Number(params.id))
+    productService.getById(params.id)
       .then(setProduct)
       .catch(() => setError('Produto não encontrado'))
       .finally(() => setFetching(false));
@@ -25,7 +25,7 @@ export default function EditProductPage({ params }: { params: { id: string } }) 
     setError('');
     setLoading(true);
     try {
-      await productService.update(Number(params.id), data);
+      await productService.update(params.id, data);
       router.push('/products');
     } catch (err: unknown) {
       const msg = (err as { response?: { data?: { message?: string } } })

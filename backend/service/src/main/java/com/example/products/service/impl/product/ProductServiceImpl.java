@@ -17,6 +17,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -43,7 +45,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional(readOnly = true)
-    public ProductResponseDTO findById(Long id) {
+    public ProductResponseDTO findById(UUID id) {
         return toDTO(getOrThrow(id));
     }
 
@@ -80,7 +82,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional
-    public ProductResponseDTO update(Long id, ProductRequestDTO dto) {
+    public ProductResponseDTO update(UUID id, ProductRequestDTO dto) {
         Product product = getOrThrow(id);
         validateSkuUnique(dto.getSku(), id);
         validateStock(dto.getStock());
@@ -95,7 +97,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional
-    public ProductResponseDTO patch(Long id, ProductPatchDTO dto) {
+    public ProductResponseDTO patch(UUID id, ProductPatchDTO dto) {
         Product product = getOrThrow(id);
 
         if (dto.getName() != null) {
@@ -118,31 +120,32 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional
-    public void delete(Long id) {
+    public void delete(UUID id) {
         Product product = getOrThrow(id);
-        productRepository.delete(product);
+        product.setDeletedAt(LocalDateTime.now());
+        productRepository.save(product);
     }
 
-    private Product getOrThrow(Long id) {
+    private Product getOrThrow(UUID id) {
         return productRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Product", id));
+                .orElseThrow(() -> new ResourceNotFoundException("Produto", id));
     }
 
-    private void validateSkuUnique(String sku, Long excludeId) {
+    private void validateSkuUnique(String sku, UUID excludeId) {
         boolean exists = excludeId == null
                 ? productRepository.existsBySkuIgnoreCase(sku)
                 : productRepository.existsBySkuIgnoreCaseAndIdNot(sku, excludeId);
 
         if (exists) {
             throw new BusinessException(
-                    "SKU already exists", "SKU_DUPLICATE", "sku", HttpStatus.CONFLICT);
+                    "SKU já cadastrado", "SKU_DUPLICATE", "sku", HttpStatus.CONFLICT);
         }
     }
 
     private void validateStock(int stock) {
         if (stock < 0) {
             throw new BusinessException(
-                    "Stock cannot be negative", "NEGATIVE_STOCK", "stock", HttpStatus.BAD_REQUEST);
+                    "Estoque não pode ser negativo", "NEGATIVE_STOCK", "stock", HttpStatus.BAD_REQUEST);
         }
     }
 

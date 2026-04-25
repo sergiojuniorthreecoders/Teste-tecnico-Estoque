@@ -15,18 +15,15 @@ export default function ProfilePage() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Profile form state
   const [displayName, setDisplayName] = useState('');
   const [savingProfile, setSavingProfile] = useState(false);
 
-  // Password form state
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [savingPassword, setSavingPassword] = useState(false);
   const [passwordError, setPasswordError] = useState('');
 
-  // Avatar state
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -48,18 +45,15 @@ export default function ProfilePage() {
       .finally(() => setLoading(false));
   }, [showToast]);
 
-  // Avatar URL — proxy path for backend-served images
   const avatarSrc = avatarPreview
     ?? (profile?.avatarUrl ? `/api/proxy${profile.avatarUrl}` : null);
 
   const initial = (profile?.displayName || profile?.username || username || '?')[0].toUpperCase();
 
-  // useCallback: passed to file input onChange — stable reference for the input element
   const handleFileChange = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // Local preview
     const reader = new FileReader();
     reader.onload = (ev) => setAvatarPreview(ev.target?.result as string);
     reader.readAsDataURL(file);
@@ -68,7 +62,7 @@ export default function ProfilePage() {
     try {
       const updated = await profileService.uploadAvatar(file);
       setProfile(updated);
-      setAvatarPreview(null); // use server URL from now on
+      setAvatarPreview(null);
       updateAvatarUrl(updated.avatarUrl ? `/api/proxy${updated.avatarUrl}` : null);
       showToast('Foto atualizada com sucesso', 'success');
     } catch {
@@ -132,7 +126,6 @@ export default function ProfilePage() {
 
   return (
     <div className="max-w-2xl space-y-6">
-      {/* Toast */}
       {toast && (
         <div className={clsx(
           'fixed top-4 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl shadow-lg text-sm font-medium',
@@ -151,11 +144,9 @@ export default function ProfilePage() {
         <p className="text-sm text-gray-500 mt-0.5">Gerencie seu perfil e segurança</p>
       </div>
 
-      {/* ── Profile card ── */}
       <div className="bg-white rounded-2xl border border-gray-200 p-6">
         <h2 className="text-base font-semibold text-gray-900 mb-5">Informações do Perfil</h2>
 
-        {/* Avatar */}
         <div className="flex items-center gap-5 mb-6">
           <div className="relative">
             <div className="w-20 h-20 rounded-full overflow-hidden bg-blue-600 flex items-center justify-center ring-4 ring-white shadow-md">
@@ -197,7 +188,6 @@ export default function ProfilePage() {
           </div>
         </div>
 
-        {/* Profile form */}
         <form onSubmit={handleSaveProfile} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Usuário</label>
@@ -222,7 +212,6 @@ export default function ProfilePage() {
         </form>
       </div>
 
-      {/* ── Password card ── */}
       <div className="bg-white rounded-2xl border border-gray-200 p-6">
         <div className="flex items-center gap-2 mb-5">
           <Lock className="w-4 h-4 text-gray-500" />

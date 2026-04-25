@@ -1,7 +1,7 @@
 export type Role = 'USER' | 'ADMIN';
 
 export interface Product {
-  id: number;
+  id: string;
   name: string;
   sku: string;
   stock: number;
@@ -11,7 +11,7 @@ export interface Product {
 }
 
 export interface User {
-  id: number;
+  id: string;
   username: string;
   role: Role;
   createdAt: string;

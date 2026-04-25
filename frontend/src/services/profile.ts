@@ -1,7 +1,7 @@
 import api from './api';
 
 export interface Profile {
-  id: number;
+  id: string;
   username: string;
   displayName: string | null;
   role: string;
@@ -27,8 +27,6 @@ export const profileService = {
   async uploadAvatar(file: File): Promise<Profile> {
     const form = new FormData();
     form.append('file', file);
-    // Set Content-Type to null so axios drops the instance default ('application/json'),
-    // letting the browser's XHR set 'multipart/form-data; boundary=...' automatically.
     const { data } = await api.post<Profile>('/users/me/avatar', form, {
       headers: { 'Content-Type': null },
     });

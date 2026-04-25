@@ -16,13 +16,13 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/auth")
 @RequiredArgsConstructor
-@Tag(name = "Authentication", description = "Register and login endpoints")
+@Tag(name = "Autenticação", description = "Endpoints de registro e autenticação")
 public class AuthController {
 
     private final AuthService authService;
 
     @PostMapping("/register")
-    @Operation(summary = "Register a new user and receive JWT")
+    @Operation(summary = "Registrar novo usuário e receber JWT")
     @ApiResponse(responseCode = "201", description = "Usuário criado")
     @ApiResponse(responseCode = "400", description = "Dados inválidos")
     @ApiResponse(responseCode = "409", description = "Username já em uso")
@@ -32,7 +32,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    @Operation(summary = "Login and receive JWT token")
+    @Operation(summary = "Fazer login e receber token JWT")
     @ApiResponse(responseCode = "200", description = "Login bem-sucedido")
     @ApiResponse(responseCode = "400", description = "Dados inválidos")
     @ApiResponse(responseCode = "401", description = "Credenciais incorretas")

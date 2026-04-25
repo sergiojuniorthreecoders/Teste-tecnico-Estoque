@@ -54,7 +54,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity
                 .status(HttpStatus.UNAUTHORIZED)
                 .body(ErrorResponseDTO.builder()
-                        .message("Invalid username or password")
+                        .message("Usuário ou senha inválidos")
                         .code("INVALID_CREDENTIALS")
                         .build());
     }
@@ -64,7 +64,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
                 .body(ErrorResponseDTO.builder()
-                        .message("File exceeds maximum allowed size (5 MB)")
+                        .message("Arquivo excede o tamanho máximo permitido (5 MB)")
                         .code("FILE_TOO_LARGE")
                         .build());
     }
@@ -75,7 +75,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(ErrorResponseDTO.builder()
-                        .message("An unexpected error occurred")
+                        .message("Ocorreu um erro inesperado")
                         .code("INTERNAL_ERROR")
                         .build());
     }

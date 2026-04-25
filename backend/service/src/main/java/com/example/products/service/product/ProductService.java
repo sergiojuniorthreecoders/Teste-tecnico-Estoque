@@ -5,17 +5,19 @@ import com.example.products.dto.request.product.ProductRequestDTO;
 import com.example.products.dto.response.product.PagedResponseDTO;
 import com.example.products.dto.response.product.ProductResponseDTO;
 
+import java.util.UUID;
+
 public interface ProductService {
 
     ProductResponseDTO create(ProductRequestDTO dto);
 
-    ProductResponseDTO findById(Long id);
+    ProductResponseDTO findById(UUID id);
 
     PagedResponseDTO<ProductResponseDTO> findAll(int page, int pageSize, Boolean active, String search);
 
-    ProductResponseDTO update(Long id, ProductRequestDTO dto);
+    ProductResponseDTO update(UUID id, ProductRequestDTO dto);
 
-    ProductResponseDTO patch(Long id, ProductPatchDTO dto);
+    ProductResponseDTO patch(UUID id, ProductPatchDTO dto);
 
-    void delete(Long id);
+    void delete(UUID id);
 }

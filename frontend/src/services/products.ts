@@ -15,7 +15,7 @@ export const productService = {
     return data;
   },
 
-  async getById(id: number): Promise<Product> {
+  async getById(id: string): Promise<Product> {
     const { data } = await api.get<Product>(`/products/${id}`);
     return data;
   },
@@ -25,12 +25,12 @@ export const productService = {
     return data;
   },
 
-  async update(id: number, payload: ProductFormData): Promise<Product> {
+  async update(id: string, payload: ProductFormData): Promise<Product> {
     const { data } = await api.put<Product>(`/products/${id}`, payload);
     return data;
   },
 
-  async delete(id: number): Promise<void> {
+  async delete(id: string): Promise<void> {
     await api.delete(`/products/${id}`);
   },
 };

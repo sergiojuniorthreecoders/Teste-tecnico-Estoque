@@ -1,18 +1,15 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'crypto';
 
 const ALGORITHM = 'aes-256-gcm';
-const IV_LENGTH = 12;   // 96-bit IV recommended for GCM
-const TAG_LENGTH = 16;  // 128-bit auth tag
+const IV_LENGTH = 12;
+const TAG_LENGTH = 16;
 
-// Derives a 32-byte key from the COOKIE_SECRET env variable using SHA-256.
-// The secret never leaves the server — only the encrypted blob reaches the client.
 function deriveKey(): Buffer {
   const secret = process.env.COOKIE_SECRET;
   if (!secret) throw new Error('COOKIE_SECRET environment variable is not defined');
   return createHash('sha256').update(secret).digest();
 }
 
-// Layout: [ IV (12) | AuthTag (16) | Ciphertext (n) ] → base64url string
 export function encrypt(plaintext: string): string {
   const key = deriveKey();
   const iv = randomBytes(IV_LENGTH);

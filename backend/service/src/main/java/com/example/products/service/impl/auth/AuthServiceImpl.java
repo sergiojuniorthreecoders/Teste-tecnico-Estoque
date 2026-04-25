@@ -28,7 +28,7 @@ public class AuthServiceImpl implements AuthService {
     public AuthResponseDTO register(RegisterRequestDTO dto) {
         if (userRepository.existsByUsername(dto.getUsername())) {
             throw new BusinessException(
-                    "Username already taken", "USERNAME_TAKEN", "username", HttpStatus.CONFLICT);
+                    "Nome de usuário já está em uso", "USERNAME_TAKEN", "username", HttpStatus.CONFLICT);
         }
 
         User user = User.builder()
@@ -53,11 +53,11 @@ public class AuthServiceImpl implements AuthService {
     public AuthResponseDTO login(LoginRequestDTO dto) {
         User user = userRepository.findByUsername(dto.getUsername())
                 .orElseThrow(() -> new BusinessException(
-                        "Invalid username or password", "INVALID_CREDENTIALS", HttpStatus.UNAUTHORIZED));
+                        "Usuário ou senha inválidos", "INVALID_CREDENTIALS", HttpStatus.UNAUTHORIZED));
 
         if (!passwordEncoder.matches(dto.getPassword(), user.getPassword())) {
             throw new BusinessException(
-                    "Invalid username or password", "INVALID_CREDENTIALS", HttpStatus.UNAUTHORIZED);
+                    "Usuário ou senha inválidos", "INVALID_CREDENTIALS", HttpStatus.UNAUTHORIZED);
         }
 
         String token = jwtService.generateToken(user.getUsername());

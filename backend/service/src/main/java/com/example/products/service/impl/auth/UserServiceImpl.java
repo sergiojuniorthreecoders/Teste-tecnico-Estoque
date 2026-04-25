@@ -13,7 +13,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -32,20 +34,20 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional(readOnly = true)
-    public UserResponseDTO findById(Long id) {
+    public UserResponseDTO findById(UUID id) {
         return toDTO(getOrThrow(id));
     }
 
     @Override
     @Transactional
-    public UserResponseDTO updateRole(Long id, UpdateRoleDTO dto) {
+    public UserResponseDTO updateRole(UUID id, UpdateRoleDTO dto) {
         User user = getOrThrow(id);
 
         if (user.getRole() == Role.ADMIN && dto.getRole().equals(Role.USER.name())) {
             long adminCount = userRepository.countByRole(Role.ADMIN);
             if (adminCount <= 1) {
                 throw new BusinessException(
-                        "Cannot remove the last admin", "LAST_ADMIN", HttpStatus.CONFLICT);
+                        "Não é possível remover o último administrador", "LAST_ADMIN", HttpStatus.CONFLICT);
             }
         }
 
@@ -55,23 +57,24 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional
-    public void delete(Long id) {
+    public void delete(UUID id) {
         User user = getOrThrow(id);
 
         if (user.getRole() == Role.ADMIN) {
             long adminCount = userRepository.countByRole(Role.ADMIN);
             if (adminCount <= 1) {
                 throw new BusinessException(
-                        "Cannot delete the last admin", "LAST_ADMIN", HttpStatus.CONFLICT);
+                        "Não é possível excluir o último administrador", "LAST_ADMIN", HttpStatus.CONFLICT);
             }
         }
 
-        userRepository.delete(user);
+        user.setDeletedAt(LocalDateTime.now());
+        userRepository.save(user);
     }
 
-    private User getOrThrow(Long id) {
+    private User getOrThrow(UUID id) {
         return userRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("User", id));
+                .orElseThrow(() -> new ResourceNotFoundException("Usuário", id));
     }
 
     private UserResponseDTO toDTO(User user) {

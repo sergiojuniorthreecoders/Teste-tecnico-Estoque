@@ -4,14 +4,15 @@ import com.example.products.dto.request.auth.UpdateRoleDTO;
 import com.example.products.dto.response.auth.UserResponseDTO;
 
 import java.util.List;
+import java.util.UUID;
 
 public interface UserService {
 
     List<UserResponseDTO> findAll();
 
-    UserResponseDTO findById(Long id);
+    UserResponseDTO findById(UUID id);
 
-    UserResponseDTO updateRole(Long id, UpdateRoleDTO dto);
+    UserResponseDTO updateRole(UUID id, UpdateRoleDTO dto);
 
-    void delete(Long id);
+    void delete(UUID id);
 }

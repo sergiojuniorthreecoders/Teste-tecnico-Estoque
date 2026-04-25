@@ -1,8 +1,5 @@
 import dynamic from 'next/dynamic';
 
-// Shell is loaded client-side only (ssr: false).
-// Server and client both render the same skeleton initially — no hydration mismatch.
-// After JS loads, AppShell mounts and calls /api/auth/me to restore session.
 const Shell = dynamic(
   () => import('@/components/layout/AppShell').then((m) => ({ default: m.AppShell })),
   {

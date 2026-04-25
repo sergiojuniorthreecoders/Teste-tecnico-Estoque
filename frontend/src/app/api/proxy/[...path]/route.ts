@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { readSession } from '@/lib/session';
 
-const BACKEND_URL = process.env.BACKEND_URL ?? 'http://localhost:8090';
+const BACKEND_URL = process.env.BACKEND_URL ?? 'http://localhost:8080';
 
 async function handler(
   request: NextRequest,
@@ -21,14 +21,11 @@ async function handler(
   const contentType = request.headers.get('content-type') ?? '';
   const isMultipart = contentType.includes('multipart/form-data');
 
-  // Build forwarded headers
   const headers: Record<string, string> = { Authorization: `Bearer ${token}` };
 
   let body: BodyInit | undefined;
   if (isBodyMethod) {
     if (isMultipart) {
-      // Read raw bytes and forward with the original Content-Type (includes boundary).
-      // Using arrayBuffer preserves the raw multipart encoding so Spring can parse it.
       headers['Content-Type'] = contentType;
       body = await request.arrayBuffer();
     } else {
@@ -43,10 +40,8 @@ async function handler(
     body,
   });
 
-  // 204 No Content
   if (backendRes.status === 204) return new NextResponse(null, { status: 204 });
 
-  // Binary response (images)
   const resContentType = backendRes.headers.get('content-type') ?? '';
   if (resContentType.startsWith('image/') || resContentType.startsWith('application/octet-stream')) {
     const buffer = await backendRes.arrayBuffer();
@@ -56,7 +51,6 @@ async function handler(
     });
   }
 
-  // JSON / text response
   const text = await backendRes.text();
   if (!text) return new NextResponse(null, { status: backendRes.status });
 

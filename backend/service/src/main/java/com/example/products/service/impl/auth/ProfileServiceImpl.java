@@ -53,7 +53,7 @@ public class ProfileServiceImpl implements ProfileService {
 
         if (!passwordEncoder.matches(dto.getCurrentPassword(), user.getPassword())) {
             throw new BusinessException(
-                    "Current password is incorrect", "WRONG_PASSWORD", "currentPassword", HttpStatus.BAD_REQUEST);
+                    "Senha atual incorreta", "WRONG_PASSWORD", "currentPassword", HttpStatus.BAD_REQUEST);
         }
 
         user.setPassword(passwordEncoder.encode(dto.getNewPassword()));
@@ -64,12 +64,12 @@ public class ProfileServiceImpl implements ProfileService {
     @Transactional
     public ProfileResponseDTO updateAvatar(String username, MultipartFile file) {
         if (file.isEmpty()) {
-            throw new BusinessException("File is empty", "EMPTY_FILE", HttpStatus.BAD_REQUEST);
+            throw new BusinessException("Arquivo vazio", "EMPTY_FILE", HttpStatus.BAD_REQUEST);
         }
 
         String contentType = file.getContentType();
         if (contentType == null || !contentType.startsWith("image/")) {
-            throw new BusinessException("Only image files are allowed", "INVALID_FILE_TYPE", HttpStatus.BAD_REQUEST);
+            throw new BusinessException("Apenas arquivos de imagem são permitidos", "INVALID_FILE_TYPE", HttpStatus.BAD_REQUEST);
         }
 
         User user = getOrThrow(username);
@@ -86,13 +86,13 @@ public class ProfileServiceImpl implements ProfileService {
             return toDTO(userRepository.save(user));
 
         } catch (IOException e) {
-            throw new BusinessException("Failed to save avatar", "UPLOAD_FAILED", HttpStatus.INTERNAL_SERVER_ERROR);
+            throw new BusinessException("Falha ao salvar o avatar", "UPLOAD_FAILED", HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 
     private User getOrThrow(String username) {
         return userRepository.findByUsername(username)
-                .orElseThrow(() -> new BusinessException("User not found", "NOT_FOUND", HttpStatus.NOT_FOUND));
+                .orElseThrow(() -> new BusinessException("Usuário não encontrado", "NOT_FOUND", HttpStatus.NOT_FOUND));
     }
 
     private String resolveExtension(MultipartFile file) {
