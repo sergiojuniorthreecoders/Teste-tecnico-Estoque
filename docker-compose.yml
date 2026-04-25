@@ -38,7 +38,6 @@ services:
     ports:
       - "${BACKEND_PORT:-8080}:8080"
     healthcheck:
-      # Hits the public OpenAPI docs endpoint — available as soon as Spring Boot is ready
       test: ["CMD-SHELL", "wget -q --spider http://localhost:8080/api-docs"]
       interval: 15s
       timeout: 5s
@@ -57,9 +56,7 @@ services:
       backend:
         condition: service_healthy
     environment:
-      # Internal Docker network URL — used by the Next.js proxy to reach the backend server-side
       BACKEND_URL: http://backend:8080
-      # AES-256-GCM key material for encrypting the session cookie
       COOKIE_SECRET: ${COOKIE_SECRET:-change-this-to-a-random-string-of-at-least-32-characters}
       NODE_ENV: production
     ports:
